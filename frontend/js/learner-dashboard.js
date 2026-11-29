@@ -91,7 +91,7 @@
     }
     if (t.requires_omr_upload) {
       if (t.my_upload) {
-        return { key: 'submitted', tone: 'blue', icon: 'fa-check', label: 'Answer sheet submitted', done: true };
+        return { key: 'submitted', tone: 'blue', icon: 'fa-check', label: 'Submitted · result within 15 days', done: true };
       }
       if (t.upload_open) {
         return { key: 'upload', tone: 'amber', icon: 'fa-upload', label: 'Upload due ' + fmtWhen(t.omr_upload_deadline), urgent: true };
@@ -112,7 +112,7 @@
     }
     // Test-centre (offline) test: no upload step.
     if (t.solution_available) {
-      return { key: 'done', tone: 'green', icon: 'fa-check', label: 'Completed · solution available', done: true };
+      return { key: 'done', tone: 'green', icon: 'fa-check', label: 'Completed · result within 15 days', done: true };
     }
     return { key: 'soon', tone: 'grey', icon: 'fa-calendar', label: t.test_date ? 'On ' + t.test_date : 'Upcoming' };
   }
@@ -141,7 +141,7 @@
         '<strong>Paper unlocks here</strong> at the release time shown on each test - download the question paper and the blank OMR sheet.',
         '<strong>Take the test</strong> within the time limit. Mark your answers on the OMR sheet (print the blank sheet, or use the printed one you received).',
         '<strong>Upload a clear photo or PDF</strong> of your filled OMR sheet here before the deadline. You can re-upload until the deadline closes.',
-        '<strong>Solutions unlock</strong> after the deadline. Your marks and rank appear here once results are published.',
+        '<strong>Solutions unlock</strong> after the deadline. Results are published <strong>within 15 days</strong> of each test, either on your WhatsApp group or here in your schedule.',
       ],
     },
     centre: {
@@ -150,7 +150,7 @@
         '<strong>Get your admit card</strong> (step 2 above) - it has your roll number and test centre.',
         '<strong>Carry a printed admit card and an original photo ID</strong> to the centre on every test date.',
         '<strong>Reach before the reporting time</strong> printed on your admit card. Tests are taken on OMR sheets at the centre - nothing to upload.',
-        '<strong>Solutions and results</strong> appear here after each test.',
+        '<strong>Solutions</strong> appear here after each test. <strong>Results</strong> are published <strong>within 15 days</strong> of each test, either on your WhatsApp group or here in your schedule.',
       ],
     },
     batch: {
@@ -570,6 +570,13 @@
 
     var interviewInfo = mode === 'interview' ? interviewBlock(e, sched) : '';
 
+    /* Result turnaround notice on every test series (not interviews,
+       pickup sets or batches): sets the 15-day expectation up front. */
+    var tatBlock = (mode === 'omr' || mode === 'centre') && tests.length
+      ? '<div class="ld-tat"><i class="fas fa-clock-rotate-left"></i><div><strong>Results within 15 days</strong>' +
+          '<span>The result of every test is published within 15 days of the test, either on your WhatsApp group or here in your schedule.</span></div></div>'
+      : '';
+
     var testList = tests.length
       ? '<details class="ld-fold"' + (tests.length <= 3 ? ' open' : '') + '>' +
           '<summary><i class="fas fa-list-check"></i> All tests (' + tests.length + ')</summary>' +
@@ -613,7 +620,7 @@
           '</div>' +
         '</div>' +
       '</header>' +
-      steps + admitBlock + nextBlock + interviewInfo + testList + (sched.loading ? '' : howTo) + footer +
+      steps + admitBlock + tatBlock + nextBlock + interviewInfo + testList + (sched.loading ? '' : howTo) + footer +
     '</article>';
   }
 

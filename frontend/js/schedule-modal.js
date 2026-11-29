@@ -499,7 +499,7 @@
   function renderOmrUploadArea(test) {
     var area = document.getElementById('scheduleOmrUploadArea');
     var alreadySubmittedNote = test.my_upload
-      ? '<p class="profile-empty">You submitted on ' + esc(new Date(test.my_upload.uploaded_at).toLocaleString('en-IN')) + '. ' + (test.upload_open ? 'You can re-upload to replace it until the deadline.' : '') + '</p>'
+      ? '<p class="profile-empty">You submitted on ' + esc(new Date(test.my_upload.uploaded_at).toLocaleString('en-IN')) + '. ' + (test.upload_open ? 'You can re-upload to replace it until the deadline. ' : '') + 'Your result will be published within 15 days, either on your WhatsApp group or here in your schedule.</p>'
       : '';
     if (!test.upload_open) {
       area.innerHTML = alreadySubmittedNote ||
@@ -523,7 +523,7 @@
       msgEl.textContent = 'Uploading…'; msgEl.style.color = '#6b6b8a';
       uploadAnswerSheet(scheduleState.slug, test.id, fileInput.files[0])
         .then(function () {
-          msgEl.textContent = 'Submitted! We have received your answer sheet.'; msgEl.style.color = '#0F766E';
+          msgEl.innerHTML = '<strong>Submitted! We have received your answer sheet.</strong><br>Your result will be published within 15 days, either on your WhatsApp group or here in your schedule.'; msgEl.style.color = '#0F766E';
           document.getElementById('scheduleOmrSubmit').disabled = true;
           // Lets the dashboard behind the modal refresh its status chips.
           try { window.dispatchEvent(new CustomEvent('learner:upload-done')); } catch (e) { /* old browsers */ }
