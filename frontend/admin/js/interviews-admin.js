@@ -139,7 +139,28 @@
       '<div class="iv-stats" style="margin:0;">' +
         cell('Total RPSC', b) +
         b.rows.map(function (r) { return r.branch || r.total ? cell(r.branch || 'Branch not given', r) : ''; }).join('') +
-      '</div></div>';
+      '</div>' +
+      (b.list ? '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">' +
+        '<button class="btn-admin-secondary iv-sm" data-branch-csv="Mechanical,Electrical"><i class="fas fa-file-csv"></i> Download Mechanical + Electrical</button>' +
+        '<button class="btn-admin-secondary iv-sm" data-branch-csv="Civil"><i class="fas fa-file-csv"></i> Download Civil</button>' +
+        '<button class="btn-admin-secondary iv-sm" data-branch-csv=""><i class="fas fa-file-csv"></i> Download all</button>' +
+      '</div>' : '') +
+      '</div>';
+  }
+
+  /* CSV of RPSC AE paid learners (refunds already excluded server-side). */
+  function downloadBranchCsv(filter) {
+    var b = state.overview && state.overview.addon && state.overview.addon.branches;
+    if (!b || !b.list) return;
+    var want = filter ? filter.split(',') : null;
+    var rows = b.list.filter(function (l) { return !want || want.indexOf(l.branch) !== -1; })
+      .sort(function (x, y) { return (x.branch + x.name).localeCompare(y.branch + y.name); });
+    var lines = [['Name', 'Email', 'Mobile', 'Branch', 'Type'].map(csvCell).join(',')];
+    rows.forEach(function (l) { lines.push([l.name, l.email, l.phone, l.branch || 'Not given', l.type].map(csvCell).join(',')); });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv' }));
+    a.download = 'rpsc-ae-learners-' + (filter ? filter.toLowerCase().replace(/,/g, '-') : 'all') + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
   }
 
   /* Mock Interview Add-on packs: sales + the one-time offer email. */
@@ -311,6 +332,9 @@
     if ($('ivAddonOffer')) $('ivAddonOffer').addEventListener('click', sendAddonOffers);
     wireDaf();
     wireCampaign();
+    root.querySelectorAll('[data-branch-csv]').forEach(function (btn) {
+      btn.addEventListener('click', function () { downloadBranchCsv(btn.getAttribute('data-branch-csv')); });
+    });
     root.querySelectorAll('[data-pick]').forEach(function (card) {
       card.addEventListener('click', function (e) {
         if (e.target.closest('button')) return;
