@@ -809,6 +809,11 @@ async function addonSummary() {
         const ls = learners.filter(l => (l.branch || null) === b);
         return { branch: b, total: ls.length, programme: ls.filter(l => l.has_base).length, interviews_only: ls.filter(l => !l.has_base).length };
       }),
+      // Admin-only (protected route): powers the branch-wise CSV download.
+      list: learners.map(l => ({
+        name: l.student_name || '', email: l.student_email || '', phone: l.student_phone || '',
+        branch: l.branch || '', type: l.has_base ? 'Programme' : 'Interviews only',
+      })),
     },
   };
 }
