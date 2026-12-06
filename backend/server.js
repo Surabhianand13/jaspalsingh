@@ -3208,6 +3208,90 @@ async function migrate() {
   }
   console.log('✅ Seeded 4 RSSB JE 2026 FLT (15 Nov) programs');
 
+  /* ── RSSB JE 2026 FLT (6 Dec) programs (2026-12-06): a third
+     full-length batch, 10 tests from 6 Dec 2026 to 31 Jan 2027 (Sundays,
+     plus FLT-09 on Thu 28 Jan). Offline at the Jaipur centre ONLY, so a
+     single price (649, MRP 1999) with no centre tiers, and the centre is
+     fixed to Jaipur on the admit card. Reuses the 15 Nov offline Tally
+     form - tally-generic resolves the program from the paid enrollment.
+     Inserted once (ON CONFLICT DO NOTHING) so admin edits stick. ── */
+  const flt6DecPrograms = [
+    ['rssb-je-2026-6dec-flt-degree-offline', 'Degree', 'DFDOF', 40],
+    ['rssb-je-2026-6dec-flt-diploma-offline', 'Diploma', 'DFPOF', 41],
+  ];
+  for (const [slug, level, rollPrefix, sortOrder] of flt6DecPrograms) {
+    const title = `6th Dec'26 - RSSB JE 2026 - Jaspal Sir Ki Test Series - Civil ${level} Offline (Jaipur)`;
+    await query(
+      `INSERT INTO programs (slug, title, short_desc, category, exam, level, status, price, mrp, sort_order, is_visible, omr_enabled, total_tests, detail_url, launch_config)
+       VALUES ($1,$2,$3,'test-series','RSSB JE 2026',$4,'enrolling',649,1999,$5,TRUE,FALSE,10,$6,$7)
+       ON CONFLICT (slug) DO NOTHING`,
+      [
+        slug, title,
+        `10 full-length tests from 6 Dec 2026, offline at the Jaipur centre only - ${level} level`,
+        `${level} (Civil)`, sortOrder, `/programs/${slug}/`,
+        JSON.stringify({
+          seriesName: `6th Dec'26 - RSSB JE 2026 - Jaspal Sir Ki Test Series - Civil ${level} (Offline, Jaipur)`,
+          tallyFormUrl: 'https://tally.so/r/6DDPWO',
+          mode: 'offline',
+          rollPrefix,
+          waGroupUrl: null,
+          lastTestDate: '31 Jan 2027 (FLT-10)',
+          centre: {
+            name: 'Jaipur',
+            address: '33, White House, Opp. Zone Tech, Tonk Road, Madhuvan Colony, Mansingh Pura, Jaipur, Rajasthan 302018',
+            mapsLink: 'https://maps.app.goo.gl/UiYpXv447AWrfyMX8',
+          },
+        }),
+      ]
+    );
+  }
+  /* Schedule + homepage cards: added ONCE (site_settings marker) so a test
+     or card the admin later removes on purpose is not re-created on deploy. */
+  {
+    const marker = await query(`SELECT 1 FROM site_settings WHERE key = 'seed_6dec_flt_v1'`);
+    if (!marker.rows.length) {
+      const dates = ['6 Dec 2026', '13 Dec 2026', '20 Dec 2026', '27 Dec 2026', '3 Jan 2027',
+        '10 Jan 2027', '17 Jan 2027', '24 Jan 2027', '28 Jan 2027', '31 Jan 2027'];
+      let added = 0;
+      for (const [slug] of flt6DecPrograms) {
+        for (const [i, date] of dates.entries()) {
+          const n = i + 1;
+          const r = await query(
+            `INSERT INTO program_schedule (program_slug, test_number, test_date, syllabus, questions, marks, sort_order, category)
+             SELECT $1::varchar, $2::int, $3::varchar, $4::text, 120, 120, $5::int, NULL
+             WHERE NOT EXISTS (
+               SELECT 1 FROM program_schedule WHERE program_slug = $1::varchar AND test_number = $2::int AND category IS NULL
+             )`,
+            [slug, n, date, `Full Length Test - ${String(n).padStart(2, '0')}`, i]
+          );
+          added += r.rowCount;
+        }
+      }
+      /* Homepage is in admin-managed mode (site_settings.homepage_programs):
+         put the two new cards first in the RSSB tab. */
+      const hp = await query(`SELECT value FROM site_settings WHERE key = 'homepage_programs'`);
+      if (hp.rows.length) {
+        let cfg = hp.rows[0].value;
+        if (typeof cfg === 'string') { try { cfg = JSON.parse(cfg); } catch (_) { cfg = null; } }
+        const tabs = cfg && cfg.tests && Array.isArray(cfg.tests.tabs) ? cfg.tests.tabs : [];
+        const tab = tabs.find(t => t.key === 'rssb') || tabs.find(t => /rssb/i.test(t.label || ''));
+        if (tab) {
+          const newSlugs = flt6DecPrograms.map(([s]) => s);
+          tab.slugs = newSlugs.concat((tab.slugs || []).filter(s => !newSlugs.includes(s)));
+          await query(
+            `UPDATE site_settings SET value = $1, updated_at = NOW() WHERE key = 'homepage_programs'`,
+            [JSON.stringify(cfg)]
+          );
+        }
+      }
+      await query(
+        `INSERT INTO site_settings (key, value, updated_by) VALUES ('seed_6dec_flt_v1', $1, 'migrate') ON CONFLICT (key) DO NOTHING`,
+        [JSON.stringify({ added, at: new Date().toISOString() })]
+      );
+      console.log(`✅ 6 Dec FLT: added ${added} schedule rows + homepage cards`);
+    }
+  }
+
   /* ── RSSB JE 2026 Practice Set (Test Series) (2026-11-19): a printed
      set of 15 full-length practice papers with solutions + 15 OMR
      sheets, Degree Civil and Diploma Civil. Rs 499 (MRP 999). Collected
