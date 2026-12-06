@@ -3231,7 +3231,7 @@ async function migrate() {
         `${level} (Civil)`, sortOrder, `/programs/${slug}/`,
         JSON.stringify({
           seriesName: `6th Dec'26 - RSSB JE 2026 - Jaspal Sir Ki Test Series - Civil ${level} (Offline, Jaipur)`,
-          tallyFormUrl: 'https://tally.so/r/6DDPWO',
+          tallyFormUrl: 'https://tally.so/r/4a84kk',
           mode: 'offline',
           rollPrefix,
           waGroupUrl: null,
@@ -3245,6 +3245,14 @@ async function migrate() {
       ]
     );
   }
+  /* 6 Dec FLT got its own offline Tally form (2026-12-06). Swaps the
+     borrowed 15 Nov form only where it is still set, so a later admin
+     edit wins. Webhook: /api/tally-generic/rssb-je-2026-6dec-flt-degree-offline */
+  await query(
+    `UPDATE programs SET launch_config = jsonb_set(launch_config, '{tallyFormUrl}', '"https://tally.so/r/4a84kk"'::jsonb)
+     WHERE slug IN ('rssb-je-2026-6dec-flt-degree-offline', 'rssb-je-2026-6dec-flt-diploma-offline')
+       AND launch_config->>'tallyFormUrl' = 'https://tally.so/r/6DDPWO'`
+  );
   /* Schedule + homepage cards: added ONCE (site_settings marker) so a test
      or card the admin later removes on purpose is not re-created on deploy. */
   {
