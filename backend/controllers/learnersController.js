@@ -43,7 +43,7 @@ const sendOtp = async (req, res, next) => {
     }
     const norm = email.toLowerCase().trim();
 
-    const existing = await query('SELECT id FROM learners WHERE email = $1', [norm]);
+    const existing = await query('SELECT id FROM learners WHERE LOWER(TRIM(email)) = $1', [norm]);
     if (existing.rows.length) {
       return res.status(409).json({ error: 'An account with this email already exists.' });
     }
@@ -114,7 +114,7 @@ const register = async (req, res, next) => {
       await query(`UPDATE email_otps SET used = TRUE WHERE email = $1`, [norm]);
     }
 
-    const existing = await query('SELECT id FROM learners WHERE email = $1', [norm]);
+    const existing = await query('SELECT id FROM learners WHERE LOWER(TRIM(email)) = $1', [norm]);
     if (existing.rows.length) {
       return res.status(409).json({ error: 'An account with this email already exists.' });
     }
@@ -166,7 +166,7 @@ const login = async (req, res, next) => {
     }
 
     const result = await query(
-      'SELECT id, name, email, password_hash, target_exam, is_active FROM learners WHERE email = $1',
+      'SELECT id, name, email, password_hash, target_exam, is_active FROM learners WHERE LOWER(TRIM(email)) = $1',
       [email.toLowerCase().trim()]
     );
 
@@ -340,7 +340,7 @@ const adminUpdateEmail = async (req, res, next) => {
     }
     const norm = email.toLowerCase().trim();
 
-    const existing = await query('SELECT id FROM learners WHERE email = $1 AND id != $2', [norm, id]);
+    const existing = await query('SELECT id FROM learners WHERE LOWER(TRIM(email)) = $1 AND id != $2', [norm, id]);
     if (existing.rows.length) {
       return res.status(409).json({ error: 'Another account already uses this email address.' });
     }
@@ -412,7 +412,7 @@ const forgotPassword = async (req, res, next) => {
     const { email } = req.body;
     if (!email) return res.status(400).json({ error: 'Email is required.' });
 
-    const result = await query('SELECT id, name FROM learners WHERE email = $1', [email.toLowerCase().trim()]);
+    const result = await query('SELECT id, name FROM learners WHERE LOWER(TRIM(email)) = $1', [email.toLowerCase().trim()]);
     // Always return success to prevent email enumeration
     if (!result.rows.length) return res.json({ message: 'If that email is registered, a reset link has been sent.' });
 

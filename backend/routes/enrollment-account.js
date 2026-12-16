@@ -110,7 +110,7 @@ router.post('/create-account', async (req, res) => {
 
     // Check if account already exists
     const existing = await query(
-      `SELECT id, name, email FROM learners WHERE email = $1 OR phone = $2`,
+      `SELECT id, name, email FROM learners WHERE LOWER(TRIM(email)) = LOWER(TRIM($1)) OR phone = $2`,
       [enr.student_email, enr.student_phone]
     );
 
@@ -138,7 +138,7 @@ router.post('/create-account', async (req, res) => {
         `INSERT INTO learners (name, email, phone, password_hash, target_exam, city, graduation_college, dob, is_active)
          VALUES ($1, $2, $3, $4, COALESCE($5,'General'), $6, $7, $8, true)
          RETURNING id, name, email`,
-        [enr.student_name, enr.student_email || '', enr.student_phone, hash,
+        [enr.student_name, (enr.student_email || '').toLowerCase().trim(), enr.student_phone, hash,
          prof.target_exam, prof.city, prof.college, prof.dob]
       );
       learner = result.rows[0];
