@@ -924,6 +924,20 @@ async function migrate() {
      before that fix need correcting once. Guarded by a marker table so
      server restarts never re-apply the shift. */
   await query(`CREATE TABLE IF NOT EXISTS _migrations_applied (name TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+  /* Learner emails are matched lowercase at login / forgot-password, but
+     accounts created from the post-checkout setup link used to keep the
+     email exactly as typed (e.g. "Name95@gmail.com"), so those learners
+     could neither log in nor get a reset email. Lowercase + trim any such
+     row, skipping one whose lowercase form another account already uses.
+     Idempotent - a no-op once every row is clean. (2026-12-16) */
+  {
+    const r = await query(
+      `UPDATE learners l SET email = LOWER(TRIM(l.email))
+       WHERE l.email <> LOWER(TRIM(l.email))
+         AND NOT EXISTS (SELECT 1 FROM learners o WHERE o.id <> l.id AND LOWER(TRIM(o.email)) = LOWER(TRIM(l.email)))`
+    );
+    if (r.rowCount) console.log(`✅ Normalised ${r.rowCount} learner email(s) to lowercase`);
+  }
   const tzFixApplied = await query(`SELECT 1 FROM _migrations_applied WHERE name = 'schedule_gating_ist_offset_fix_20260718'`);
   if (!tzFixApplied.rows.length) {
     await query(`UPDATE program_schedule SET paper_release_at = paper_release_at - INTERVAL '5 hours 30 minutes' WHERE paper_release_at IS NOT NULL`);
