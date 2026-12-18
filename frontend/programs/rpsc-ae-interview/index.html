@@ -50,6 +50,18 @@
     .hm-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:rgba(74,74,104,.45); }
     .hm-val { font-family:var(--font-heading); font-size:14px; font-weight:700; color:var(--heading-color); }
     .ph-item i { color:#6D28D9; }
+    .rpsc-dates-strip{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:7px 14px;border-radius:10px;background:#DC2626;color:#fff;font-family:var(--font-heading,inherit);font-size:13px;font-weight:800;box-shadow:0 4px 14px rgba(220,38,38,.28);text-decoration:none;}.rpsc-dates-strip:hover{color:#fff;}.rpsc-dates-strip u{font-weight:700;font-size:12px;opacity:.9;}.rpsc-dates-strip span{background:#FFD700;color:#0B1E4F;font-size:10px;font-weight:900;padding:2px 7px;border-radius:4px;letter-spacing:.3px;}
+    .iv-dates-hl { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:linear-gradient(90deg,#9F1239,#C81240); color:#fff; border-radius:12px; padding:14px 18px; margin:0 0 12px; font-family:var(--font-heading); }
+    .iv-dates-hl span { font-size:14px; font-weight:700; }
+    .iv-dates-hl strong { background:#fff; color:#0B1E4F; font-size:18px; font-weight:800; padding:5px 14px; border-radius:30px; }
+    .iv-docs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .iv-doc { background:var(--white); border:1.5px solid rgba(26,26,46,.09); border-radius:12px; padding:10px; text-align:center; }
+    .iv-doc img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:top; border-radius:8px; display:block; }
+    .iv-doc-name { font-family:var(--font-heading); font-size:13px; font-weight:800; color:var(--heading-color); margin:10px 0 8px; }
+    .iv-doc-btns { display:flex; gap:8px; }
+    .iv-doc-btns a { flex:1; display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 10px; border-radius:30px; font-size:12.5px; font-weight:700; text-decoration:none; border:1.5px solid #DDD6FE; color:#6D28D9; background:#F5F3FF; }
+    .iv-doc-btns a:last-child { background:#C81240; border-color:#C81240; color:#fff; }
+    @media (max-width:560px) { .iv-docs { grid-template-columns:1fr; } }
     .batch-status { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
     .batch-status span { display:inline-flex; align-items:center; gap:6px; font-family:var(--font-heading); font-size:12px; font-weight:800; padding:6px 12px; border-radius:var(--radius-pill); }
     .bs-closed { background:rgba(185,28,28,.08); color:#B91C1C; border:1.5px solid rgba(185,28,28,.2); text-decoration:line-through; text-decoration-thickness:1.5px; }
@@ -384,6 +396,7 @@
         <p class="breadcrumb"><a href="/">Home</a> / <a href="/programs">Offline Programs</a> / RPSC AE 2024 Interview Guidance</p>
         <div class="hero-layout">
           <div>
+            <a href="#interview-dates" class="rpsc-dates-strip"><i class="fas fa-bullhorn"></i> <span>OFFICIAL</span> RPSC AE Civil 2024 interviews: 18 - 29 Jan 2027 <u>View notice</u></a><br>
             <span class="hero-type-tag"><i class="fas fa-user-tie"></i> Interview Guidance Programme</span>
             <h1 class="hero-title">RPSC AE 2024<br>Interview Guidance Programme</h1>
             <div class="batch-status" role="note"><span class="bs-closed"><i class="fas fa-lock"></i> Batch 1 &amp; 2.0 - Admissions Closed</span><span class="bs-open"><i class="fas fa-circle-check"></i> Batch 3.0 - Now Open</span></div>
@@ -437,6 +450,24 @@
       <div class="container">
         <div class="detail-layout">
           <div class="detail-main">
+
+            <div class="detail-block" id="interview-dates">
+              <h2 class="detail-section-title">Official RPSC Interview Dates</h2>
+              <div class="iv-dates-hl"><span>Assistant Engineer - Civil, 2024</span><strong>18 - 29 Jan 2027</strong></div>
+              <p style="font-size:13.5px;color:var(--body-color);margin:0 0 14px;">As per the RPSC press note dated 18 Dec 2026. Carry your original photo ID, a recent passport-size colour photo, all original certificates and photocopies. Interview letters will be uploaded on the RPSC website.</p>
+              <div class="iv-docs">
+                <div class="iv-doc">
+                  <a href="/assets/docs/rpsc-interview-press-note-18-dec-2026.webp" target="_blank" rel="noopener"><img src="/assets/docs/rpsc-interview-press-note-18-dec-2026.webp" alt="RPSC press note dated 18 Dec 2026 - interview schedule, Assistant Engineer Civil 2024 interviews from 18 Jan 2027 to 29 Jan 2027" loading="lazy"></a>
+                  <div class="iv-doc-name">RPSC Press Note (18 Dec 2026)</div>
+                  <div class="iv-doc-btns"><a href="/assets/docs/rpsc-interview-press-note-18-dec-2026.webp" target="_blank" rel="noopener"><i class="fas fa-eye"></i> View</a><a href="/assets/docs/rpsc-interview-press-note-18-dec-2026.webp" download="RPSC-Interview-Press-Note-18-Dec-2026.webp"><i class="fas fa-download"></i> Download</a></div>
+                </div>
+                <div class="iv-doc">
+                  <a href="/assets/docs/rpsc-interview-schedule-jan-2027.webp" target="_blank" rel="noopener"><img src="/assets/docs/rpsc-interview-schedule-jan-2027.webp" alt="RPSC interview schedule January 2027 - Assistant Engineer Civil 2024: 18 to 29 Jan 2027 - complete schedule of all posts" loading="lazy"></a>
+                  <div class="iv-doc-name">Interview Schedule - January 2027</div>
+                  <div class="iv-doc-btns"><a href="/assets/docs/rpsc-interview-schedule-jan-2027.webp" target="_blank" rel="noopener"><i class="fas fa-eye"></i> View</a><a href="/assets/docs/rpsc-interview-schedule-jan-2027.webp" download="RPSC-Interview-Schedule-Jan-2027.webp"><i class="fas fa-download"></i> Download</a></div>
+                </div>
+              </div>
+            </div>
 
             <div class="detail-block">
               <h2 class="detail-section-title">What Is Included</h2>

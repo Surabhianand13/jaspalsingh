@@ -391,7 +391,7 @@
 
   <main id="main-content">
 
-    <!-- ─── TOP PROMO BAR: rotates RSSB JE new posts news + RPSC AE Interview (dismissible) ─── -->
+    <!-- ─── TOP PROMO BAR: rotates RPSC AE interview dates + RSSB JE new posts news (dismissible) ─── -->
     <style>
       @media (max-width:600px){#festive-bar .fb-long{display:none!important;}#festive-bar{padding-right:30px!important;}}
       #festive-bar .fb-msg{position:absolute;inset:0 30px 0 12px;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .4s,transform .4s;}
@@ -401,12 +401,12 @@
     </style>
     <div id="festive-bar" style="position:fixed;top:0;left:0;right:0;z-index:950;height:36px;overflow:hidden;background:linear-gradient(90deg,#0B1E4F 0%,#1A3A8F 45%,#C81240 100%);">
       <div class="fb-msg">
-        <span class="fb-txt"><span style="background:#DC2626;color:#fff;font-weight:900;padding:1px 6px;border-radius:3px;margin-right:4px;">NEW</span>RSSB JE<span class="fb-long"> 2026</span>: <span style="color:#FFD700;">961 new posts</span><span class="fb-long"> added - apply 18 Nov to 17 Dec</span></span>
-        <a href="/programs?exam=rssb-je" class="fb-cta">Prepare now &rarr;</a>
+        <span class="fb-txt"><span style="background:#DC2626;color:#fff;font-weight:900;padding:1px 6px;border-radius:3px;margin-right:4px;">OFFICIAL</span>RPSC AE<span class="fb-long"> 2024</span>: <span style="color:#FFD700;">Civil interviews 18-29 Jan 2027</span><span class="fb-long"> - Interview Guidance Batch 3.0 open at</span> <span class="fb-long" style="background:#FFD700;color:#0B1E4F;font-weight:900;padding:1px 7px;border-radius:3px;">&#8377;4,999/-</span></span>
+        <a href="/programs/rpsc-ae-interview/" class="fb-cta">Enroll Now &rarr;</a>
       </div>
       <div class="fb-msg" hidden>
-        <span class="fb-txt">RPSC AE Interview<span class="fb-long"> Guidance - Mechanical | Civil | Electrical - Enroll at</span> <span style="background:#FFD700;color:#0B1E4F;font-weight:900;padding:1px 7px;border-radius:3px;">&#8377;4,999/-</span></span>
-        <a href="/programs/rpsc-ae-interview/" class="fb-cta">Enroll Now &rarr;</a>
+        <span class="fb-txt"><span style="background:#DC2626;color:#fff;font-weight:900;padding:1px 6px;border-radius:3px;margin-right:4px;">NEW</span>RSSB JE<span class="fb-long"> 2026</span>: <span style="color:#FFD700;">961 new posts</span><span class="fb-long"> added - apply 18 Nov to 17 Dec</span></span>
+        <a href="/programs?exam=rssb-je" class="fb-cta">Prepare now &rarr;</a>
       </div>
       <button onclick="festiveBarDismiss()" aria-label="Close" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.7);font-size:16px;cursor:pointer;padding:0;line-height:1;z-index:2;">&times;</button>
     </div>
@@ -443,8 +443,18 @@
       <div class="carousel-track-outer">
         <div class="carousel-track">
 
-          <!-- Slide 1: RSSB JE 2026 official update - 961 new posts added -> opens the official RSSB press note PDF -->
+          <!-- Slide: RPSC AE 2024 official interview dates announced - Batch 3.0 + mock interview packs -->
           <div class="carousel-slide" role="group" aria-label="Slide 1 of 10">
+            <a href="/programs/rpsc-ae-interview/" class="cs-banner-link" aria-label="RPSC AE 2024 official interview dates announced - Interview Guidance Batch 3.0 admissions open - Full programme Rs 4,999 - Only mock interviews from Rs 1,999">
+              <picture>
+                <source media="(max-width: 640px)" srcset="/images/banners/banner-37-mobile.webp">
+                <img src="/images/banners/banner-37.webp" alt="Official interview dates announced - RPSC AE 2024 Interview Guidance - Batch 3.0 admissions open - Civil, Mechanical, Electrical - Offline at Jaipur (Tonk Road) - Full Programme, recommended and most bought: 5 sessions (3 technical, non-tech, personality development), 3 mock interviews with expert panel, Interview Guidance Book with 2500+ questions - &#8377;4,999 + GST (MRP &#8377;8,999) - Only mock interviews: 1 for &#8377;1,999, 2 for &#8377;2,999, 4 for &#8377;4,999 - Dr. Jaspal Singh, Ex-IES AIR-04 - Enroll now" class="cs-banner-img" loading="eager">
+              </picture>
+            </a>
+          </div>
+
+          <!-- Slide 1: RSSB JE 2026 official update - 961 new posts added -> opens the official RSSB press note PDF -->
+          <div class="carousel-slide" role="group" aria-label="Slide 2 of 10">
             <a href="/assets/docs/rssb-je-2026-new-posts-notice.pdf" class="cs-banner-link" target="_blank" rel="noopener" aria-label="Official update RSSB JE 2026 - 961 new posts added, 1,835+ posts - open the official RSSB notice (PDF)">
               <picture>
                 <source media="(max-width: 640px)" srcset="/images/banners/banner-35-mobile.webp">
@@ -454,7 +464,7 @@
           </div>
 
           <!-- Slide 2: RSSB JE 2026 Practice Set (Test Series) Rs 499 - split links. Desktop banner: Degree left, Diploma right. Phone banner is the other way round: Diploma left, Degree right. -->
-          <div class="carousel-slide" role="group" aria-label="Slide 2 of 10" style="position:relative;">
+          <div class="carousel-slide" role="group" aria-label="Slide 3 of 10" style="position:relative;">
             <style>.ps-split-m{display:none}@media (max-width:640px){.ps-split-d{display:none}.ps-split-m{display:block}}</style>
             <picture>
               <source media="(max-width: 640px)" srcset="/images/banners/banner-36-mobile.webp">
@@ -467,21 +477,11 @@
           </div>
 
           <!-- Slide 3: FREE personalised RPSC AE interview questions from your DAF -> /profile/#rpsc-questions -->
-          <div class="carousel-slide" role="group" aria-label="Slide 3 of 10">
+          <div class="carousel-slide" role="group" aria-label="Slide 4 of 10">
             <a href="/profile/#rpsc-questions" class="cs-banner-link" aria-label="FREE for RPSC AE 2024 - Get personalised interview questions from Dr. Jaspal Singh based on your DAF - Upload your DAF now">
               <picture>
                 <source media="(max-width: 640px)" srcset="/images/banners/banner-34-mobile.webp">
                 <img src="/images/banners/banner-34.webp" alt="Dr. Jaspal Singh - FREE for RPSC AE 2024 - Get personalised interview questions based on your DAF - Upload DAF, fill details, get questions - jaspalsingh.in/rpsc-questions" class="cs-banner-img" loading="eager">
-              </picture>
-            </a>
-          </div>
-
-          <!-- Slide 4: RPSC AE Interview Guidance Program - 750+ slots booked - Enroll at Rs 4,999 -->
-          <div class="carousel-slide" role="group" aria-label="Slide 4 of 10">
-            <a href="/programs/rpsc-ae-interview/" class="cs-banner-link" aria-label="RPSC AE Interview Guidance Program - Mechanical, Civil, Electrical - Enroll now at Rs 4,999">
-              <picture>
-                <source media="(max-width: 640px)" srcset="/images/banners/banner-33-mobile.webp">
-                <img src="/images/banners/banner-33.webp" alt="Dr. Jaspal Singh, Ex-IES (AIR 04) - RPSC AE Interview Guidance Program - Mechanical, Civil, Electrical - Mock interview board with HR Expert, Chairperson and Technical Experts - 750+ slots are booked for interview - Enroll now at &#8377;4,999/-" class="cs-banner-img" loading="eager">
               </picture>
             </a>
           </div>
@@ -579,6 +579,8 @@
     <div class="ticker-strip" aria-label="Latest announcements">
       <div class="ticker-track" id="tickerTrack">
         <div class="ticker-group">
+          <a href="/programs/rpsc-ae-interview/#interview-dates" class="ticker-item" style="color:#FFD700;font-weight:800;"><i class="fas fa-bullhorn" style="color:#FF6B35;"></i> RPSC AE Civil 2024: Official interview dates announced - 18 to 29 Jan 2027 - Interview Guidance Batch 3.0 open <span style="font-size:9px;font-weight:800;color:#fff;background:#DC2626;border-radius:8px;padding:2px 7px;margin-left:4px;vertical-align:middle;">OFFICIAL</span></a>
+          <span class="ticker-dot">&bull;</span>
           <a href="/assets/docs/rssb-je-2026-new-posts-notice.pdf" target="_blank" rel="noopener" class="ticker-item" style="color:#FFD700;font-weight:800;"><i class="fas fa-bullhorn" style="color:#FF6B35;"></i> RSSB JE 2026: 961 new posts added - apply 18 Nov to 17 Dec <span style="font-size:9px;font-weight:800;color:#fff;background:#DC2626;border-radius:8px;padding:2px 7px;margin-left:4px;vertical-align:middle;">OFFICIAL</span></a>
           <span class="ticker-dot">&bull;</span>
           <a href="/programs/shaurya-batch-rssb-je-2026/" class="ticker-item"><i class="fas fa-chalkboard-teacher"></i> शौर्य Batch - RSSB JE 2026 - Offline Classroom Program, Jaipur - 200 Seats Only <span style="font-size:9px;font-weight:800;color:#fff;background:#C2410C;border-radius:8px;padding:2px 7px;margin-left:4px;vertical-align:middle;">NEW</span></a>
@@ -599,7 +601,7 @@
           <span class="ticker-dot">&bull;</span>
           <a href="/programs/gate-ese-foundation/" class="ticker-item"><i class="fas fa-graduation-cap"></i> GATE / ESE 2028 - Offline Batch Coming Soon</a>
           <span class="ticker-dot">&bull;</span>
-          <a href="https://forms.gle/LVqkfxuZWegmiR8Z7" class="ticker-item" target="_blank" rel="noopener"><i class="fas fa-user-tie"></i> RPSC AE 2024 - Interview Guidance Seminar - 25 Oct <span style="font-size:9px;font-weight:800;color:#fff;background:#059669;border-radius:8px;padding:2px 7px;margin-left:4px;vertical-align:middle;">REGISTER FREE</span></a>
+          <a href="/rpsc-ae-mock-interviews/" class="ticker-item"><i class="fas fa-user-check"></i> RPSC AE 2024 - Only Mock Interviews - 1, 2 or 4 interviews from &#8377;1,999 <span style="font-size:9px;font-weight:800;color:#fff;background:#7C3AED;border-radius:8px;padding:2px 7px;margin-left:4px;vertical-align:middle;">NEW</span></a>
           <span class="ticker-dot">&bull;</span>
           <a href="/programs/rvunl-je-2026-jaspalsirki-testseries-electrical/" class="ticker-item"><i class="fas fa-bolt"></i> RVUNL JE 2026 - Jaspal Sir Ki Test Series - Electrical <span style="font-size:9px;font-weight:800;color:#fff;background:#C81240;border-radius:8px;padding:2px 7px;margin-left:4px;vertical-align:middle;">NEW</span></a>
           <span class="ticker-dot">&bull;</span>
@@ -615,6 +617,8 @@
           <span class="ticker-dot">&bull;</span>
         </div>
         <div class="ticker-group" aria-hidden="true">
+          <a href="/programs/rpsc-ae-interview/#interview-dates" class="ticker-item" style="color:#FFD700;font-weight:800;" tabindex="-1"><i class="fas fa-bullhorn" style="color:#FF6B35;"></i> RPSC AE Civil 2024: Official interview dates announced - 18 to 29 Jan 2027 - Interview Guidance Batch 3.0 open <span style="font-size:9px;font-weight:800;color:#fff;background:#DC2626;border-radius:8px;padding:2px 7px;margin-left:4px;vertical-align:middle;">OFFICIAL</span></a>
+          <span class="ticker-dot">&bull;</span>
           <a href="/assets/docs/rssb-je-2026-new-posts-notice.pdf" target="_blank" rel="noopener" class="ticker-item" style="color:#FFD700;font-weight:800;"><i class="fas fa-bullhorn" style="color:#FF6B35;"></i> RSSB JE 2026: 961 new posts added - apply 18 Nov to 17 Dec <span style="font-size:9px;font-weight:800;color:#fff;background:#DC2626;border-radius:8px;padding:2px 7px;margin-left:4px;vertical-align:middle;">OFFICIAL</span></a>
           <span class="ticker-dot">&bull;</span>
           <a href="/programs/shaurya-batch-rssb-je-2026/" class="ticker-item"><i class="fas fa-chalkboard-teacher"></i> शौर्य Batch - RSSB JE 2026 - Offline Classroom Program, Jaipur - 200 Seats Only <span style="font-size:9px;font-weight:800;color:#fff;background:#C2410C;border-radius:8px;padding:2px 7px;margin-left:4px;vertical-align:middle;">NEW</span></a>
@@ -635,7 +639,7 @@
           <span class="ticker-dot">&bull;</span>
           <a href="/programs/gate-ese-foundation/" class="ticker-item"><i class="fas fa-graduation-cap"></i> GATE / ESE 2028 - Offline Batch Coming Soon</a>
           <span class="ticker-dot">&bull;</span>
-          <a href="https://forms.gle/LVqkfxuZWegmiR8Z7" class="ticker-item" target="_blank" rel="noopener"><i class="fas fa-user-tie"></i> RPSC AE 2024 - Interview Guidance Seminar - 25 Oct <span style="font-size:9px;font-weight:800;color:#fff;background:#059669;border-radius:8px;padding:2px 7px;margin-left:4px;vertical-align:middle;">REGISTER FREE</span></a>
+          <a href="/rpsc-ae-mock-interviews/" class="ticker-item"><i class="fas fa-user-check"></i> RPSC AE 2024 - Only Mock Interviews - 1, 2 or 4 interviews from &#8377;1,999 <span style="font-size:9px;font-weight:800;color:#fff;background:#7C3AED;border-radius:8px;padding:2px 7px;margin-left:4px;vertical-align:middle;">NEW</span></a>
           <span class="ticker-dot">&bull;</span>
           <a href="/programs/rvunl-je-2026-jaspalsirki-testseries-electrical/" class="ticker-item"><i class="fas fa-bolt"></i> RVUNL JE 2026 - Jaspal Sir Ki Test Series - Electrical <span style="font-size:9px;font-weight:800;color:#fff;background:#C81240;border-radius:8px;padding:2px 7px;margin-left:4px;vertical-align:middle;">NEW</span></a>
           <span class="ticker-dot">&bull;</span>
