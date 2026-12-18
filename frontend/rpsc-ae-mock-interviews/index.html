@@ -8,7 +8,9 @@
        from the site, not in the sitemap - so it does not undercut the
        full Interview Guidance Programme. Enrolled learners use
        /mock-interviews (My Programs add-on card) instead. -->
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="RPSC AE 2024 one-to-one offline mock interviews with Dr. Jaspal Singh's panel in Jaipur - 1, 2 or 4 interviews at Rs 1,999, 2,999 or 4,999. Civil, Mechanical and Electrical." />
+  <link rel="canonical" href="https://jaspalsingh.in/rpsc-ae-mock-interviews/" />
   <meta name="theme-color" content="#0F1117" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
@@ -45,7 +47,15 @@
     .mi-hint { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
     .mi-demo { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
 
-    .mi-packs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+    .mi-packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+    .mi-reco { position: relative; display: block; text-decoration: none; color: inherit; border: 2px solid #f59e0b; background: linear-gradient(135deg, #fffbeb, #fff7ed); border-radius: 16px; padding: 18px 18px 16px; margin-bottom: 16px; }
+    .mi-reco-tag { display: inline-flex; gap: 6px; align-items: center; background: #b45309; color: #fff; font-size: 11.5px; font-weight: 800; border-radius: 50px; padding: 4px 11px; letter-spacing: .02em; }
+    .mi-reco h2 { font-size: 18px; margin: 10px 0 4px; }
+    .mi-reco p { margin: 0 0 10px; font-size: 13.5px; color: #374151; }
+    .mi-reco-price { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+    .mi-reco-price b { font-size: 24px; color: var(--red); }
+    .mi-reco-price s { color: var(--muted); font-size: 14px; }
+    .mi-reco-cta { display: inline-flex; gap: 8px; align-items: center; margin-top: 10px; background: var(--red); color: #fff; font-weight: 800; font-size: 14px; border-radius: 10px; padding: 10px 16px; }
     .mi-pack { position: relative; border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 20px 12px 16px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; font: inherit; color: inherit; }
     .mi-pack.is-best { border-color: #c4b5fd; background: #faf5ff; }
     .mi-pack.is-on { border-color: var(--purple); box-shadow: 0 8px 24px rgba(124,58,237,.18); }
@@ -90,7 +100,10 @@
     @media (max-width: 420px) {
       .mi-hero h1 { font-size: 25px; }
       .mi-card { padding: 16px; }
-      .mi-pack-price { font-size: 24px; }
+      .mi-pack-price { font-size: 20px; }
+      .mi-pack { padding: 18px 6px 14px; }
+      .mi-pack b { font-size: 13.5px; }
+      .mi-pack small { font-size: 11.5px; }
     }
   </style>
 </head>
@@ -118,8 +131,16 @@
   <main class="mi-wrap" id="app">
     <div id="demoNote"></div>
 
+    <a class="mi-reco" href="/programs/rpsc-ae-interview/">
+      <span class="mi-reco-tag"><i class="fas fa-star"></i> Recommended · Most bought</span>
+      <h2>Full Interview Guidance Programme (Batch 3.0)</h2>
+      <p>5 sessions (3 branch-wise technical, non-technical, personality development) + 3 mock interviews + the 2500+ question Interview Guidance Book, at our Jaipur centre.</p>
+      <div class="mi-reco-price"><b>&#8377;4,999</b><s>&#8377;8,999</s><span>3 mock interviews + all 5 sessions</span></div>
+      <span class="mi-reco-cta">View full programme <i class="fas fa-arrow-right"></i></span>
+    </a>
+
     <div class="mi-card" id="buyCard">
-      <div class="mi-h2"><span class="mi-step">1</span> Choose your pack</div>
+      <div class="mi-h2"><span class="mi-step">1</span> Only want mock interviews? Choose your pack</div>
       <p class="mi-hint">Each mock interview is booked on a different day, so you get time to improve between them.</p>
       <div class="mi-packs" id="packs"></div>
     </div>
@@ -146,7 +167,7 @@
       <div class="mi-h2"><i class="fas fa-route" style="color:var(--purple);"></i> How it works</div>
       <ol class="mi-steps">
         <li><span class="mi-step">1</span><div><b>Pay for your pack</b><span>No form to fill afterwards.</span></div></li>
-        <li><span class="mi-step">2</span><div><b>Get your personal booking link on email</b><span>Along with your payment receipt.</span></div></li>
+        <li><span class="mi-step">2</span><div><b>Get your personal booking link on email</b><span>Along with your payment receipt. Your interviews also show in My Programs when you log in with the same email.</span></div></li>
         <li><span class="mi-step">3</span><div><b>Pick your slots</b><span>One interview per day - book them together or one at a time, whenever booking is open.</span></div></li>
         <li><span class="mi-step">4</span><div><b>Attend in person</b><span>Venue, timing and what to bring are on your confirmation email.</span></div></li>
       </ol>
@@ -172,10 +193,15 @@
     var DEMO = new URLSearchParams(location.search).get('demo') === '1';
     // Prices are re-checked on the server (programs table) - these are display only.
     var PACKS = [
+      { slug: 'rpsc-ae-mock-interview-addon-1', slots: 1, price: 1999 },
       { slug: 'rpsc-ae-mock-interview-addon-2', slots: 2, price: 2999 },
       { slug: 'rpsc-ae-mock-interview-addon-4', slots: 4, price: 4999 },
     ];
-    var best = PACKS[1], picked = PACKS[1];
+    var best = PACKS[2];
+    // ?pack=1|2|4 (links from the programme page) preselects a pack.
+    var want = Number(new URLSearchParams(location.search).get('pack'));
+    var picked = PACKS.filter(function (p) { return p.slots === want; })[0] || best;
+    function iv(n) { return n + ' Mock Interview' + (n === 1 ? '' : 's'); }
     var $ = function (id) { return document.getElementById(id); };
     function rupees(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
     function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -187,8 +213,8 @@
         var isBest = p === best, save = Math.round(p.slots * PACKS[0].price / PACKS[0].slots - p.price);
         return '<button type="button" class="mi-pack' + (isBest ? ' is-best' : '') + (p === picked ? ' is-on' : '') + '" data-slug="' + p.slug + '">' +
           (isBest ? '<span class="mi-pack-best"><i class="fas fa-star"></i> Best value</span>' : '') +
-          '<b>' + p.slots + ' Mock Interviews</b><div class="mi-pack-price">' + rupees(p.price) + '</div>' +
-          '<small>' + rupees(Math.round(p.price / p.slots)) + ' per interview</small>' +
+          '<b>' + iv(p.slots) + '</b><div class="mi-pack-price">' + rupees(p.price) + '</div>' +
+          '<small>' + (p.slots === 1 ? 'Single interview' : rupees(Math.round(p.price / p.slots)) + ' per interview') + '</small>' +
           (isBest && save > 0 ? '<span class="mi-pack-save">Save ' + rupees(save) + '</span>' : '') +
           '<span class="mi-radio"></span></button>';
       }).join('');
@@ -198,7 +224,7 @@
     }
 
     function update() {
-      $('payText').textContent = 'Pay ' + rupees(picked.price) + ' for ' + picked.slots + ' mock interviews';
+      $('payText').textContent = 'Pay ' + rupees(picked.price) + ' for ' + iv(picked.slots).toLowerCase();
       $('payBtn').disabled = !$('fAgree').checked;
     }
     $('fAgree').addEventListener('change', update);
@@ -210,7 +236,7 @@
     function showDone(email, slots) {
       $('app').innerHTML = '<div class="mi-card mi-done"><div class="mi-done-icon"><i class="fas fa-check"></i></div>' +
         '<h2 style="margin:0 0 8px;font-size:22px;">Payment received!</h2>' +
-        '<p style="margin:0 0 6px;color:#374151;">Your ' + slots + ' RPSC AE mock interviews are confirmed.</p>' +
+        '<p style="margin:0 0 6px;color:#374151;">Your RPSC AE ' + iv(slots).toLowerCase() + (slots === 1 ? ' is' : ' are') + ' confirmed.</p>' +
         '<p style="margin:0;color:#6b7280;font-size:14px;">Your personal booking link has been sent to <strong>' + esc(email) + '</strong>. Use it to pick your slots. Not in your inbox? Check spam, or WhatsApp us at +91 98291 33317.</p></div>';
       window.scrollTo(0, 0);
     }

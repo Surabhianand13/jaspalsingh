@@ -13,6 +13,7 @@ const { ensureGrants: ensureAdminPreviewGrants, realLearnersOnly } = require('..
 const { protectLearner } = require('../middleware/learnerAuth');
 const { canonicalize, slugsFor } = require('../utils/programSlugAliases');
 const { resolveFulfillment } = require('../services/paymentEmailService');
+const { ADDON_PACKS, ADDON_BASE_PROGRAM } = require('../config/interviewRules');
 
 /* ── Program slug → clean display label (admin UI only) ──
    The stored program_name text is identical for Offline Degree and
@@ -214,7 +215,6 @@ router.get('/my-enrollments', protectLearner, async (req, res) => {
        LEFT JOIN programs p ON p.slug = e.program_slug
        WHERE e.status = 'paid'
          AND e.refund_status != 'initiated'
-         AND COALESCE(p.category, '') != 'interview-addon' -- add-on packs show on the booking page, not as a program
          AND (e.learner_id = $1
               OR LOWER(TRIM(e.student_email)) = LOWER(TRIM($2))
               OR RIGHT(REGEXP_REPLACE(e.student_phone, '\\D', '', 'g'), 10) = $3)
@@ -233,7 +233,32 @@ router.get('/my-enrollments', protectLearner, async (req, res) => {
     // still find them. The form link is only exposed while it's actually
     // the next step (not yet submitted, no card issued) - form_token and
     // the raw contact fields never leave this handler on their own.
-    const enrollments = await Promise.all(result.rows.map(async (row) => {
+    // Mock interview packs: a programme learner sees them inside the
+    // programme card (booking page / add-on block), so they are dropped
+    // here. An interviews-only buyer (packs, no programme) gets ONE card
+    // for all their packs, shown as the interview program - before this
+    // they saw nothing at all in My Programs. (2026-12-18)
+    const packRows = result.rows.filter(r => r.program_category === 'interview-addon');
+    let rows = result.rows.filter(r => r.program_category !== 'interview-addon');
+    if (packRows.length && !rows.some(r => r.program_category === 'interview')) {
+      const first = packRows[packRows.length - 1]; // oldest (rows are newest first)
+      const slots = packRows.reduce((n, r) => n + ((ADDON_PACKS.find(p => p.slug === r.program_slug) || {}).slots || 0), 0);
+      rows.push({
+        ...first,
+        program_slug: ADDON_BASE_PROGRAM,
+        program_name: `RPSC AE 2024 - Mock Interviews (${slots} interview${slots === 1 ? '' : 's'})`,
+        program_category: 'interview',
+        interviews_only: true,
+        amount: packRows.reduce((n, r) => n + Number(r.amount || 0), 0),
+        form_used: true, // no form for packs
+      });
+    }
+
+    const enrollments = await Promise.all(rows.map(async (row) => {
+      if (row.interviews_only) {
+        const { form_token, student_name, student_email, student_phone, form_used, ...pub } = row;
+        return { ...pub, canonical_slug: ADDON_BASE_PROGRAM, form_submitted: true, admit_form_url: null, manual_followup: false, wa_groups: [], pickup: null };
+      }
       const { form_token, student_name, student_email, student_phone, form_used, ...pub } = row;
       let fulfillment = { formUrl: null, needsManualFulfillment: false, waGroups: [] };
       try {

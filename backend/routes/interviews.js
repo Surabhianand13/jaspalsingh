@@ -79,7 +79,15 @@ async function resolveEnrollment(req) {
   const learner = lr.rows[0];
   if (!learner) throw new svc.BookingError('Please log in to book your slots.', 401);
   const program = canonicalize(String((req.body && req.body.program) || req.query.program || DEFAULT_PROGRAM));
-  const active = await getActiveEnrollment(learner.id, learner.email, learner.phone, program);
+  let active = await getActiveEnrollment(learner.id, learner.email, learner.phone, program);
+  // Interviews-only buyers (a pack, no programme) book with their pack
+  // enrollment - same as their emailed booking link does.
+  if (!active && program === ADDON_BASE_PROGRAM) {
+    for (const p of ADDON_PACKS) {
+      active = await getActiveEnrollment(learner.id, learner.email, learner.phone, p.slug);
+      if (active) break;
+    }
+  }
   if (!active) throw new svc.BookingError('No active enrollment for this program.', 403);
   return svc.activeEnrollmentById(active.id);
 }
