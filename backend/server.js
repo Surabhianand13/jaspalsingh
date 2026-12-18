@@ -1993,6 +1993,14 @@ async function migrate() {
     `UPDATE programs SET batches = $1::jsonb WHERE slug = 'rpsc-ae-interview' AND batches IS NULL`,
     [JSON.stringify(['2026-10-26', '2026-11-01'])]
   );
+  /* RPSC AE Interview Guidance Batch 3.0 (2026-12-18): same page, price
+     and booking link; anyone paying from 18 Dec 2026 (IST) is tagged
+     Batch 3 in admin. Only extends the exact 2-batch list seeded above,
+     so an admin edit in Programs > Edit wins. */
+  await query(
+    `UPDATE programs SET batches = $1::jsonb WHERE slug = 'rpsc-ae-interview' AND batches = $2::jsonb`,
+    [JSON.stringify(['2026-10-26', '2026-11-01', '2026-12-18']), JSON.stringify(['2026-10-26', '2026-11-01'])]
+  );
 
   /* ── Shared शौर्य Batch Tally forms wired 2026-08-30 - the owner built
      ONE Tally form per track (Degree/Diploma) covering several शौर्य
@@ -2154,7 +2162,7 @@ async function migrate() {
       `INSERT INTO programs (slug, title, short_name, category, exam, level, status, price, mrp, accent, sort_order, is_visible, short_desc)
        VALUES ($1, $2, $3, 'interview-addon', 'RPSC AE 2024', 'Interview / Viva', 'enrolling', $4, $4, 'purple', 99, FALSE, $5)
        ON CONFLICT (slug) DO NOTHING`,
-      [pack.slug, pack.title, pack.shortName, pack.price, `${pack.slots} extra one-to-one mock interviews for paid RPSC AE Interview Guidance learners`]
+      [pack.slug, pack.title, pack.shortName, pack.price, `${pack.slots} one-to-one RPSC AE mock interview${pack.slots === 1 ? '' : 's'} - add-on for programme learners, or on its own`]
     );
   }
 

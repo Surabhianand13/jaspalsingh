@@ -130,7 +130,7 @@
     return {
       learner: { name: 'Rahul Sharma', roll_number: 'RPSCAE0012', program_name: 'RPSC AE 2024 - Interview Guidance Programme' },
       booked: { branch: null, total: 3, included: 3, extra: 0, remaining: 3, bookings: [] },
-      addons: { extra: 0, packs: [{ slug: 'rpsc-ae-mock-interview-addon-2', slots: 2, price: 2999 }, { slug: 'rpsc-ae-mock-interview-addon-4', slots: 4, price: 4999 }] },
+      addons: { extra: 0, packs: [{ slug: 'rpsc-ae-mock-interview-addon-1', slots: 1, price: 1999 }, { slug: 'rpsc-ae-mock-interview-addon-2', slots: 2, price: 2999 }, { slug: 'rpsc-ae-mock-interview-addon-4', slots: 4, price: 4999 }] },
       branches: ['Civil', 'Mechanical', 'Electrical'],
       instructions: [
         'Reach the venue 15 minutes before your slot.',
@@ -240,9 +240,9 @@
         var isBest = a.packs.length > 1 && p === best;
         var save = isBest ? saving(p) : 0;
         return '<div class="bi-pack' + (isBest ? ' is-best' : '') + '">' + (isBest ? '<span class="bi-pack-best"><i class="fas fa-star"></i> Best value</span>' : '') +
-          '<b>' + p.slots + ' Mock Interviews</b>' +
+          '<b>' + p.slots + ' Mock Interview' + (p.slots === 1 ? '' : 's') + '</b>' +
           '<div class="bi-pack-price">' + (p.mrp && p.mrp > p.price ? '<s class="bi-pack-mrp">' + rupees(p.mrp) + '</s> ' : '') + rupees(p.price) + '</div>' +
-          '<small>' + rupees(Math.round(p.price / p.slots)) + ' per interview</small>' +
+          '<small>' + (p.slots === 1 ? 'Single interview' : rupees(Math.round(p.price / p.slots)) + ' per interview') + '</small>' +
           (save > 0 ? '<span class="bi-pack-save">Save ' + rupees(save) + '</span>' : '') +
           '<button class="bi-btn bi-btn--block' + (isBest ? ' bi-btn--best' : ' bi-btn--ghost') + '" data-pack="' + esc(p.slug) + '" data-slots="' + p.slots + '"><i class="fas fa-lock"></i> Buy now</button>' +
         '</div>';

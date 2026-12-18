@@ -172,7 +172,7 @@
     interview: {
       chip: '<i class="fas fa-user-tie"></i> Interview program',
       steps: [
-        '<strong>Book your interview slots</strong> with the Book / view slots button above - 3 are included (plus any add-on interviews you buy), each on a different day.',
+        '<strong>Book your interview slots</strong> with the Book / view slots button above - one per day. Programme learners get 3 included, plus any mock interview packs bought.',
         'Book them together or one at a time - you get a confirmation email every time, with how many are still pending.',
         'The interview venue is shared on email. Reach 15 minutes early in formal attire with 4 copies of your DAF and a photo ID. Slots cannot be rescheduled or cancelled.',
       ],
@@ -288,9 +288,11 @@
     // id = target of the shareable link jaspalsingh.in/mock-interviews
     // (_redirects -> /my-programs/#mock-interviews).
     return '<div class="ld-addon" id="mock-interviews" data-ld-addon-card="' + esc(slug) + '">' +
-      '<div class="ld-addon-tag">For RPSC AE Interview learners only</div>' +
+      '<div class="ld-addon-tag">' + (e.interviews_only ? 'RPSC AE mock interviews' : 'For RPSC AE Interview learners only') + '</div>' +
       '<div class="ld-addon-title"><i class="fas fa-user-tie"></i> ' + (sl.extra ? 'Add even more mock interviews' : 'Want more mock interviews?') + '</div>' +
-      '<p class="ld-addon-sub">' + (sl.extra
+      '<p class="ld-addon-sub">' + (e.interviews_only
+        ? 'You have <strong>' + sl.extra + ' mock interview' + (sl.extra === 1 ? '' : 's') + '</strong>. Get more practice in front of the panel before the real RPSC board - packs stack, buy another anytime.'
+        : sl.extra
         ? 'You have <strong>' + sl.extra + ' add-on interview' + (sl.extra === 1 ? '' : 's') + '</strong> on top of your ' + sl.included + ' included ones. Packs stack - buy another anytime.'
         : 'Your programme includes ' + (sl.included || 3) + ' one-to-one mock interviews. Get more practice in front of the panel before the real RPSC board.') + '</p>' +
       offerStrip(sl.packs[0] && sl.packs[0].offer) +
@@ -298,9 +300,9 @@
         var isBest = sl.packs.length > 1 && p === best;
         var save = Math.round(p.slots * small.price / small.slots - p.price);
         return '<div class="ld-pack' + (isBest ? ' is-best' : '') + '">' + (isBest ? '<span class="ld-pack-best"><i class="fas fa-star"></i> Best value</span>' : '') +
-          '<b>' + p.slots + ' Mock Interviews</b>' +
+          '<b>' + p.slots + ' Mock Interview' + (p.slots === 1 ? '' : 's') + '</b>' +
           '<div class="ld-pack-price">' + (p.mrp && p.mrp > p.price ? '<s class="ld-pack-mrp">' + rupees(p.mrp) + '</s> ' : '') + rupees(p.price) + '</div>' +
-          '<small>' + rupees(Math.round(p.price / p.slots)) + ' per interview</small>' +
+          '<small>' + (p.slots === 1 ? 'Single interview' : rupees(Math.round(p.price / p.slots)) + ' per interview') + '</small>' +
           (isBest && save > 0 ? '<span class="ld-pack-save">Save ' + rupees(save) + '</span>' : '') +
           '<button class="ld-btn ' + (isBest ? 'ld-btn--best' : 'ld-btn--ghost') + '" data-ld-addon="' + esc(p.slug) + '" data-ld-slots="' + p.slots + '" data-ld-program="' + esc(slug) + '"><i class="fas fa-lock"></i> Buy now</button>' +
         '</div>';
@@ -474,6 +476,18 @@
   /* WhatsApp group (session dates/timings), the 5-session plan and the
      Interview Guidance Book - interview programs only. */
   function interviewBlock(e, sched) {
+    // Interviews-only buyers (a mock interview pack, no programme): their
+    // interviews and more packs, plus the full programme as the upgrade -
+    // no sessions, WhatsApp group or book, which come with the programme.
+    if (e.interviews_only) {
+      var upsell =
+        '<div class="ld-info ld-info--book">' +
+          '<div class="ld-info-text"><i class="fas fa-star"></i><div><strong>Most candidates take the full programme <span class="ld-tag">Recommended</span></strong>' +
+            '<span>RPSC AE Interview Guidance Programme: 5 sessions (3 branch-wise technical, non-technical, personality development) + 3 mock interviews + the 2500+ question Interview Guidance Book, at our Jaipur centre.</span></div></div>' +
+          '<a class="ld-btn ld-btn--ghost" href="/programs/rpsc-ae-interview/"><i class="fas fa-arrow-right"></i> View programme</a>' +
+        '</div>';
+      return mockResultsBlock(sched) + addonBlock(e, sched) + upsell;
+    }
     var groups = e.wa_groups || [];
     var waBlock =
       '<div class="ld-info ld-info--wa">' +
@@ -559,7 +573,7 @@
             '<div class="ld-next-label">Interview slots</div>' +
             '<div class="ld-next-row">' +
               '<div class="ld-next-info"><div class="ld-test-title">' + esc(slotTitle) + '</div>' +
-                '<div class="ld-test-meta">' + (sl && sl.extra ? sl.included + ' included + ' + sl.extra + ' add-on. ' : '') + 'One per day. Venue details are shared on email. Book one now and the rest anytime.</div></div>' +
+                '<div class="ld-test-meta">' + (sl && sl.extra && sl.included ? sl.included + ' included + ' + sl.extra + ' add-on. ' : '') + 'One per day. Venue details are shared on email. Book one now and the rest anytime.</div></div>' +
               '<div class="ld-actions"><a class="ld-btn ld-btn--primary" href="/book-interview/?program=' + encodeURIComponent(e.canonical_slug || e.program_slug) + '"><i class="fas fa-calendar-check"></i> Book / view slots</a></div>' +
             '</div>' +
           '</div>'

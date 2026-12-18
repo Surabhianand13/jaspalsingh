@@ -31,7 +31,7 @@ const INSTRUCTIONS = [
 
 const TERMS = [
   'Slots are subject to availability and allotted on a first-come, first-served basis.',
-  'Each learner gets 3 interview slots in total, each on a different day - book them together or one at a time. Extra mock interviews can only be added by buying a Mock Interview Add-on pack on this booking page.',
+  'Programme learners get 3 interview slots, each on a different day - book them together or one at a time. Extra mock interviews (packs of 1, 2 or 4) can be added from this booking page or My Programs.',
   'Add-on mock interviews follow the same rules as the included slots (one per day, first-come first-served, no reschedule or cancellation) and are booked in the same booking rounds.',
   'Booked slots cannot be rescheduled, cancelled or exchanged.',
   'A missed slot (no-show or late arrival) is forfeited. No compensation or replacement slot will be given.',
@@ -51,6 +51,8 @@ const TERMS = [
    from the programs table (admin-editable). */
 const ADDON_BASE_PROGRAM = 'rpsc-ae-interview';
 const ADDON_PACKS = [
+  // 1-interview pack added 2026-12-18 (Batch 3.0 launch): 1 / 2 / 4 at 1999 / 2999 / 4999.
+  { slug: 'rpsc-ae-mock-interview-addon-1', slots: 1, price: 1999, title: 'RPSC AE 2024 - Mock Interview (1 Interview)', shortName: 'RPSC AE Mock Interview (1)' },
   { slug: 'rpsc-ae-mock-interview-addon-2', slots: 2, price: 2999, title: 'RPSC AE 2024 - Mock Interview Add-on (2 Interviews)', shortName: 'RPSC AE Mock Interview Add-on (2)' },
   { slug: 'rpsc-ae-mock-interview-addon-4', slots: 4, price: 4999, title: 'RPSC AE 2024 - Mock Interview Add-on (4 Interviews)', shortName: 'RPSC AE Mock Interview Add-on (4)' },
 ];
